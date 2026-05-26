@@ -1,0 +1,35 @@
+# NY·OW — Netlify Deployment Config
+# ==================================
+# Drop this whole folder into a new Netlify site (or push to Git and connect).
+# No build step is required — it's a static HTML file plus one serverless function.
+#
+# TO ENABLE AI PICKS:
+#   1. In Netlify Site Settings → Environment Variables, add:
+#      ANTHROPIC_API_KEY = sk-ant-...your-key...
+#   2. Redeploy. AI is now live at /.netlify/functions/ai-picks
+#
+# Without an API key, the app gracefully falls back to database picks only —
+# no errors shown to the user.
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # connect-src allows the OpenStreetMap geocoder and the same-origin Netlify function.
+    # The Anthropic API is NEVER called from the browser anymore.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://nominatim.openstreetmap.org; img-src 'self' data:;"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

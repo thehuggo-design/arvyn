@@ -1,0 +1,18 @@
+{
+  "name": "arvyn — your local friend in NYC",
+  "short_name": "arvyn",
+  "description": "Personalized New York City picks. Tell us what you want, we'll tell you where to go.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "lang": "en-US",
+  "categories": ["lifestyle", "travel", "food"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
